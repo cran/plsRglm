@@ -45,7 +45,7 @@ PLS : application aux donnees d'allelotypage",
          volume = 151,
          issue = 2,
          pages="1-18",
-         url          = "http://journal-sfds.fr/article/view/47",
+         url          = "https://www.numdam.org/item/JSFS_2010__151_2_1_0/",
          textVersion = 
          paste("Nicolas Meyer, Myriam Maumy-Bertrand et Frederic Bertrand (2010).", 
                "Comparaison de la regression PLS et de la regression logistique

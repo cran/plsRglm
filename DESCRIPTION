@@ -1,11 +1,12 @@
 Package: plsRglm
-Version: 1.6.0
-Date: 2025-09-11
+Version: 1.7.0
+Date: 2026-03-27
 Depends: R (>= 2.10)
-Imports: mvtnorm, boot, bipartite, car, MASS
+Imports: mvtnorm, boot, bipartite, car, MASS, Rcpp
+LinkingTo: Rcpp, RcppArmadillo
 Enhances: pls
-Suggests: chemometrics, plsdof, plsdepot, plspm, plsRcox, R.rsp,
-        testthat (>= 3.0.0)
+Suggests: chemometrics, knitr, plsdof, plsdepot, plspm, fastglm,
+        plsRcox, rmarkdown, testthat (>= 3.0.0), xtable
 Title: Partial Least Squares Regression for Generalized Linear Models
 Authors@R: c(
 	person(given = "Frederic", family= "Bertrand", role = c("cre", "aut"), email = "frederic.bertrand@lecnam.net", comment = c(ORCID = "0000-0002-0837-8281")),
@@ -19,13 +20,13 @@ Description: Provides (weighted) Partial least squares Regression for generalize
 License: GPL-3
 Encoding: UTF-8
 URL: https://fbertran.github.io/plsRglm/,
-        https://github.com/fbertran/plsRglm/
-BugReports: https://github.com/fbertran/plsRglm/issues/
-VignetteBuilder: R.rsp
+        https://github.com/fbertran/plsRglm
+BugReports: https://github.com/fbertran/plsRglm/issues
+VignetteBuilder: knitr
 Classification/MSC: 62J12, 62J99
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 Config/testthat/edition: 3
-NeedsCompilation: no
-Packaged: 2025-09-11 22:19:11 UTC; bertran7
+NeedsCompilation: yes
+Packaged: 2026-03-28 00:57:14 UTC; bertran7
 Repository: CRAN
-Date/Publication: 2025-09-12 07:40:02 UTC
+Date/Publication: 2026-03-28 06:10:40 UTC

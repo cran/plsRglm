@@ -33,20 +33,6 @@ run_examples <- isTRUE(getOption("plsRglm.rebuild_vignette", FALSE))
 has_chemometrics <- requireNamespace("chemometrics", quietly = TRUE)
 has_xtable <- requireNamespace("xtable", quietly = TRUE)
 
-weighted_significance <- function(cv_counts, matind) {
-  counts <- prop.table(cv_counts)
-  row_keys <- paste0("YT", names(counts))
-  keep <- row_keys %in% rownames(matind)
-
-  if (!any(keep)) {
-    return(rep(NA_real_, ncol(matind)))
-  }
-
-  weights <- as.numeric(prop.table(counts[keep]))
-  indicator <- as.matrix(matind[row_keys[keep], , drop = FALSE])
-  as.numeric(weights %*% indicator)
-}
-
 library(plsRglm)
 ```
 
@@ -248,11 +234,11 @@ res2 <- plsR(Y ~ ., data = Cornell, nt = 2)
 Cornell.bootYT2 <- bootpls(res2, typeboot = "fmodel_np", R = 1000)
 temp.ci2 <- confints.bootpls(Cornell.bootYT2, indices = 2:8)
 
-ind.BCa.CornellYT1 <- (temp.ci[, 7] < 0 & temp.ci[, 8] < 0) | (temp.ci[, 7] > 0 & temp.ci[, 8] > 0)
-ind.BCa.CornellYT2 <- (temp.ci2[, 7] < 0 & temp.ci2[, 8] < 0) | (temp.ci2[, 7] > 0 & temp.ci2[, 8] > 0)
+ind.BCa.CornellYT1 <- confints2signifind(temp.ci, typeIC = "BCa")
+ind.BCa.CornellYT2 <- confints2signifind(temp.ci2, typeIC = "BCa")
 
 matind <- rbind(YT1 = ind.BCa.CornellYT1, YT2 = ind.BCa.CornellYT2)
-pi.e <- prop.table(res.cv.modpls$CVQ2)[-1] %*% matind
+pi.e <- weighted_significance(res.cv.modpls$CVQ2, matind)
 
 signpred(t(matind), labsize = 0.5, plotsize = 12)
 text(1:(ncol(matind)) - 0.5, -0.5, pi.e, cex = 1.4)
@@ -379,14 +365,14 @@ temp.ci6 <- confints.bootpls(aze.bootYT6)
 temp.ci7 <- confints.bootpls(aze.bootYT7)
 temp.ci8 <- confints.bootpls(aze.bootYT8)
 
-ind.BCa.azeYT1 <- (temp.ci1[, 7] < 0 & temp.ci1[, 8] < 0) | (temp.ci1[, 7] > 0 & temp.ci1[, 8] > 0)
-ind.BCa.azeYT2 <- (temp.ci2[, 7] < 0 & temp.ci2[, 8] < 0) | (temp.ci2[, 7] > 0 & temp.ci2[, 8] > 0)
-ind.BCa.azeYT3 <- (temp.ci3[, 7] < 0 & temp.ci3[, 8] < 0) | (temp.ci3[, 7] > 0 & temp.ci3[, 8] > 0)
-ind.BCa.azeYT4 <- (temp.ci4[, 7] < 0 & temp.ci4[, 8] < 0) | (temp.ci4[, 7] > 0 & temp.ci4[, 8] > 0)
-ind.BCa.azeYT5 <- (temp.ci5[, 7] < 0 & temp.ci5[, 8] < 0) | (temp.ci5[, 7] > 0 & temp.ci5[, 8] > 0)
-ind.BCa.azeYT6 <- (temp.ci6[, 7] < 0 & temp.ci6[, 8] < 0) | (temp.ci6[, 7] > 0 & temp.ci6[, 8] > 0)
-ind.BCa.azeYT7 <- (temp.ci7[, 7] < 0 & temp.ci7[, 8] < 0) | (temp.ci7[, 7] > 0 & temp.ci7[, 8] > 0)
-ind.BCa.azeYT8 <- (temp.ci8[, 7] < 0 & temp.ci8[, 8] < 0) | (temp.ci8[, 7] > 0 & temp.ci8[, 8] > 0)
+ind.BCa.azeYT1 <- confints2signifind(temp.ci1, typeIC = "BCa")
+ind.BCa.azeYT2 <- confints2signifind(temp.ci2, typeIC = "BCa")
+ind.BCa.azeYT3 <- confints2signifind(temp.ci3, typeIC = "BCa")
+ind.BCa.azeYT4 <- confints2signifind(temp.ci4, typeIC = "BCa")
+ind.BCa.azeYT5 <- confints2signifind(temp.ci5, typeIC = "BCa")
+ind.BCa.azeYT6 <- confints2signifind(temp.ci6, typeIC = "BCa")
+ind.BCa.azeYT7 <- confints2signifind(temp.ci7, typeIC = "BCa")
+ind.BCa.azeYT8 <- confints2signifind(temp.ci8, typeIC = "BCa")
 
 matind <- rbind(
   YT1 = ind.BCa.azeYT1,
@@ -631,14 +617,14 @@ temp.cis2 <- confints.bootpls(bordeaux.bootYT2s)
 temp.cis3 <- confints.bootpls(bordeaux.bootYT3s)
 temp.cis4 <- confints.bootpls(bordeaux.bootYT4s)
 
-ind.BCa.bordeauxYT1 <- (temp.ci[, 7] < 0 & temp.ci[, 8] < 0) | (temp.ci[, 7] > 0 & temp.ci[, 8] > 0)
-ind.BCa.bordeauxYT2 <- (temp.ci2[, 7] < 0 & temp.ci2[, 8] < 0) | (temp.ci2[, 7] > 0 & temp.ci2[, 8] > 0)
-ind.BCa.bordeauxYT3 <- (temp.ci3[, 7] < 0 & temp.ci3[, 8] < 0) | (temp.ci3[, 7] > 0 & temp.ci3[, 8] > 0)
-ind.BCa.bordeauxYT4 <- (temp.ci4[, 7] < 0 & temp.ci4[, 8] < 0) | (temp.ci4[, 7] > 0 & temp.ci4[, 8] > 0)
-ind.BCa.bordeauxYT1s <- (temp.cis[, 7] < 0 & temp.cis[, 8] < 0) | (temp.cis[, 7] > 0 & temp.cis[, 8] > 0)
-ind.BCa.bordeauxYT2s <- (temp.cis2[, 7] < 0 & temp.cis2[, 8] < 0) | (temp.cis2[, 7] > 0 & temp.cis2[, 8] > 0)
-ind.BCa.bordeauxYT3s <- (temp.cis3[, 7] < 0 & temp.cis3[, 8] < 0) | (temp.cis3[, 7] > 0 & temp.cis3[, 8] > 0)
-ind.BCa.bordeauxYT4s <- (temp.cis4[, 7] < 0 & temp.cis4[, 8] < 0) | (temp.cis4[, 7] > 0 & temp.cis4[, 8] > 0)
+ind.BCa.bordeauxYT1 <- confints2signifind(temp.ci, typeIC = "BCa")
+ind.BCa.bordeauxYT2 <- confints2signifind(temp.ci2, typeIC = "BCa")
+ind.BCa.bordeauxYT3 <- confints2signifind(temp.ci3, typeIC = "BCa")
+ind.BCa.bordeauxYT4 <- confints2signifind(temp.ci4, typeIC = "BCa")
+ind.BCa.bordeauxYT1s <- confints2signifind(temp.cis, typeIC = "BCa")
+ind.BCa.bordeauxYT2s <- confints2signifind(temp.cis2, typeIC = "BCa")
+ind.BCa.bordeauxYT3s <- confints2signifind(temp.cis3, typeIC = "BCa")
+ind.BCa.bordeauxYT4s <- confints2signifind(temp.cis4, typeIC = "BCa")
 
 matind <- rbind(YT1 = ind.BCa.bordeauxYT1, YT2 = ind.BCa.bordeauxYT2, YT3 = ind.BCa.bordeauxYT3, YT4 = ind.BCa.bordeauxYT4)
 pi.e <- weighted_significance(res.cv.modpls$CVMC, matind)

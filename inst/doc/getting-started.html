@@ -638,24 +638,33 @@ number of resamples and request non-BCa confidence intervals.</p>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">dim</span>(boot_pls<span class="sc">$</span>t)</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; [1] 20  8</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">confints.bootpls</span>(boot_pls, <span class="at">indices =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">typeBCa =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;                                                                        </span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; X1 -0.2475717 -0.03327075 -0.2245013 -0.02750589 -0.2506774 -0.05368204</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; X2 -0.3536188 -0.13085016 -0.3745613 -0.16541114 -0.2519763 -0.04282623</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; X3 -0.2439306 -0.03274124 -0.2214286 -0.02580527 -0.2493054 -0.05368204</span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; attr(,&quot;typeBCa&quot;)</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>boot_logit <span class="ot">&lt;-</span> <span class="fu">bootplsglm</span>(logit_fit, <span class="at">R =</span> <span class="dv">20</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="fu">dim</span>(boot_logit<span class="sc">$</span>t)</span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; [1] 20 33</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="fu">confints.bootpls</span>(boot_logit, <span class="at">indices =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">typeBCa =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;                                                                                </span></span>
-<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; D2S138  -0.06589283 -0.008551969 -0.06363197 -0.01614121 -0.06403926 -0.0165485</span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; D18S61   0.05549884  0.211389097  0.05344981  0.21637898  0.06378505  0.2267142</span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; D16S422 -0.05412552 -0.010392387 -0.05157091 -0.01447845 -0.05425966 -0.0171672</span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; D17S794  0.02916771  0.100612731  0.02988348  0.10029296  0.03541179  0.1058213</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; attr(,&quot;typeBCa&quot;)</span></span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;    Normal.Lower Normal.Upper Basic.Lower Basic.Upper Percentile.Lower</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; X1   -0.2475717  -0.03327075  -0.2245013 -0.02750589       -0.2506774</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; X2   -0.3536188  -0.13085016  -0.3745613 -0.16541114       -0.2519763</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; X3   -0.2439306  -0.03274124  -0.2214286 -0.02580527       -0.2493054</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;    Percentile.Upper</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; X1      -0.05368204</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; X2      -0.04282623</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; X3      -0.05368204</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; attr(,&quot;typeBCa&quot;)</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>boot_logit <span class="ot">&lt;-</span> <span class="fu">bootplsglm</span>(logit_fit, <span class="at">R =</span> <span class="dv">20</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="fu">dim</span>(boot_logit<span class="sc">$</span>t)</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; [1] 20 33</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="fu">confints.bootpls</span>(boot_logit, <span class="at">indices =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">typeBCa =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt;         Normal.Lower Normal.Upper Basic.Lower Basic.Upper Percentile.Lower</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; D2S138   -0.06589283 -0.008551969 -0.06363197 -0.01614121      -0.06403926</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; D18S61    0.05549884  0.211389097  0.05344981  0.21637898       0.06378505</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; D16S422  -0.05412552 -0.010392387 -0.05157091 -0.01447845      -0.05425966</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt; D17S794   0.02916771  0.100612731  0.02988348  0.10029296       0.03541179</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt;         Percentile.Upper</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt; D2S138        -0.0165485</span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt; D18S61         0.2267142</span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt; D16S422       -0.0171672</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co">#&gt; D17S794        0.1058213</span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co">#&gt; attr(,&quot;typeBCa&quot;)</span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 <p>The plotting helpers <code>boxplots.bootpls()</code> and
 <code>plots.confints.bootpls()</code> can be applied directly to these
 bootstrap objects when a graphical summary is helpful.</p>
@@ -689,7 +698,7 @@ such as <code>PLS_lm_wvc()</code> and <code>PLS_glm_wvc()</code>.</li>
 <span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; other attached packages:</span></span>
-<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt; [1] plsRglm_1.7.0</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt; [1] plsRglm_1.7.1</span></span>
 <span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  [1] sass_0.4.10           lattice_0.22-7        digest_0.6.39        </span></span>

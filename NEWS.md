@@ -1,3 +1,10 @@
+# plsRglm 1.7.1
+
+* Fixed url link
+* Added confints2signifind() helper
+* Added weighted_significance() helper for cross-validation weighted bootstrap significance summaries
+* Fixed single-index confints.bootpls() calls so they return a one-row CI matrix
+
 # plsRglm 1.7.0
 
 * Package code refactored and aligned

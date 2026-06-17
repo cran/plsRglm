@@ -1,6 +1,6 @@
 Package: plsRglm
-Version: 1.7.0
-Date: 2026-03-27
+Version: 1.7.1
+Date: 2026-06-04
 Depends: R (>= 2.10)
 Imports: mvtnorm, boot, bipartite, car, MASS, Rcpp
 LinkingTo: Rcpp, RcppArmadillo
@@ -27,6 +27,6 @@ Classification/MSC: 62J12, 62J99
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
 NeedsCompilation: yes
-Packaged: 2026-03-28 00:57:14 UTC; bertran7
+Packaged: 2026-06-10 20:34:18 UTC; bertran7
 Repository: CRAN
-Date/Publication: 2026-03-28 06:10:40 UTC
+Date/Publication: 2026-06-17 10:40:02 UTC

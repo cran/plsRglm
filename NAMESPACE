@@ -27,6 +27,7 @@ export(bootplsglm                )
 export(boxplots.bootpls          )
 export(classbiplot               )
 export(confints.bootpls          )
+export(confints2signifind       )
 export(coef.plsRmodel            ) 
 export(coef.plsRglmmodel         ) 
 export(coefs.plsR                ) 
@@ -112,6 +113,7 @@ export(summary.plsRglmmodel      )
 export(summary.plsRmodel         )
 export(tilt.bootpls              )
 export(tilt.bootplsglm           )
+export(weighted_significance     )
  
 
 
